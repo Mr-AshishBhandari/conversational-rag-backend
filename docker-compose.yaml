@@ -1,0 +1,17 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: redis_app
+    restart: always
+    ports:
+      - "6379:6379" 
+  
+  postgres:
+    image : postgres:16
+    container_name : interview_booking
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB : interview_db
+    ports:
+      - '5432:5432'
